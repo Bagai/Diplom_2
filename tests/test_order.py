@@ -1,7 +1,7 @@
 import pytest
 from methods.profile_methods import ProfileMethods
 from methods.order_methods import OrderMethods
-from data import USER_EMAIL, USER_PASSWORD, USER_DATA, USER_EMAIL_FORBIDDEN
+from data import USER_EMAIL, USER_PASSWORD, USER_DATA, USER_EMAIL_FORBIDDEN, no_ingridient
 from helpers import (
     generate_user_data,
     generate_order_data,
@@ -31,7 +31,7 @@ class TestOrderMethods:
         create_order = OrderMethods().create_order(
             token=create_new_user[1]["accessToken"]
         )
-        assert create_order[0] == 400
+        assert create_order[0] == 400 and create_order[1]["message"] == no_ingridient
 
     def test_create_order_with_incirrect_ingridients_hash_fail(
         self, create_new_user, ingredient_list
